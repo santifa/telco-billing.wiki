@@ -1,4 +1,4 @@
-To keep the initial README short this page provides detailed description
+To keep the initial README short this page provides a detailed description
 on how to use this project for telecommunication billing.
 
 ### Dependencies
@@ -11,8 +11,8 @@ For this `pdflatex` is assumed in the `PATH` as well as a current java runtime.
 
 Either clone this repository or download the precompiled jar file from `https://github.com/santifa/telco-billing`.
 The following files are needed to get either working (the names can vary):
-* `conf.cnf` - Basic configuration of the software and the billing generation
-* `customer.db` - An edn file where all customers and their connection points are listed
+* `conf.cnf` - The basic configuration of the software and the billing generation
+* `customer.db` - An EDN file where all customers and their connection points are listed
 
 ### Usage
 
@@ -26,7 +26,7 @@ be converted into utf8 to be usable.
         versatel-f1.csv plusnet-f1.dbf
 
 If you cloned the repository run `lein uberjar` to build the project into a single jar file
-and follow the steps above. Since this is a clojure project you can always run `lein repl`
+and follow the steps above. Since this is a Clojure project you can always run `lein repl`
 and start hacking the process by yourself.
 
 ### Options
@@ -39,4 +39,4 @@ The following options are accepted by the program.
     -c, --config PATH [resources/conf.cnf] - Set the configuration file
 
 The defaults are not usable since they're only dummy files. 
-The output path gets created if it doesn't exists.
+The output path gets created if it doesn't exist.
