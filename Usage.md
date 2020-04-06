@@ -17,7 +17,9 @@ The following files are needed to get either working (the names can vary):
 ### Usage
 
 If you downloaded the jar file just run it with the appropriate configuration file
-and customer database. The program accepts multiple input files in PlusNet dBase and
+and customer database. See [internals](https://github.com/santifa/telco-billing/wiki/Internals)
+for further information on the configuration, database and template files.
+The program accepts multiple input files in PlusNet dBase and
 Versatel CSV format. Notice that Versatel generates non-utf8 CSV files which shall
 be converted into utf8 to be usable.
 
@@ -37,6 +39,7 @@ The following options are accepted by the program.
     -o, --output PATH [out]                - Set output directory
     -d, --db PATH [resources/customer.db]  - Set the customer database
     -c, --config PATH [resources/conf.cnf] - Set the configuration file
+    -g, --generate PROCEDURE [latex]       - Set the output format
 
-The defaults are not usable since they're only dummy files. 
+The default database and config files are not usable since they're only dummy files. 
 The output path gets created if it doesn't exist.
