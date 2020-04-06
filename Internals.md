@@ -36,3 +36,43 @@ The last four digits of target numbers are replaced with `*`.
 The `con-point` holds the information about the calling number. 
 The `tzone` is the representation of the zone information which is used to calculate the
 appropriate fees for a call. The `duration`, `target-number` and `date` should be self-explanatory.
+
+#### `billing.clj`
+
+The bill generation takes the database and all the calls as a giant list of hashmaps
+and generates a billing template. 
+
+    {:billing-date "02-2020",
+     :billing-number "200",
+     :billing-name "example_GmbH-200",
+     :billing-fees 45.654583333333335,
+     :customer
+     {:name "example GmbH",
+      :customer 102100,
+      :street "Example Street. 20a",
+      :town "16761 Some Town"},
+     :connection-points [{:point {:num 1255, :name "Basic Fees", :fees 9}, :calls (), :fees 0}],
+     :billing-pos "00"}
+
+As one can see, the structure is straight forward. The `connection-points` are for every connection
+point associated with the customer the calls done from this point. Not all labels are used by some
+template.
+
+#### `template.clj`
+
+The templating process takes the generated bills as input and provides at the moment two different
+methods to create output files. The first one is a plain CSV file for every bill which lists the
+calls done for every connection point. The second one is a bit more complicated. The PDF generation
+uses `pdflatex` in combination with a `main.tex` template files. Internally a Tex file for the
+complete overview of all connection points and a detailed Tex file with lists for all the calls
+of the connection points is generated. These shall be linked in the `main.tex` file. The procedure
+creates a temp folder and copies the Tex files and related files into the folder and runs Latex twice.
+The resulting PDF is copied back with the `billing-name`.
+
+#### Extending the system
+
+To integrate new input formats, add the parsing code into the `input.clj` and assign the format
+in the input reading function in the core file. To provide a new output format, write the
+formating code into the `template.clj` and assign the generation method in the
+writing function in the core file.
+ 
